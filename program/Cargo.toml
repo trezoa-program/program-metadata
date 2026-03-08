@@ -1,0 +1,39 @@
+[package]
+name = "tpl-program-metadata"
+version = "1.0.0"
+edition = "2021"
+readme = "./README.md"
+license-file = "../LICENSE"
+publish = false
+
+[lints.rust.unexpected_cfgs]
+level = "warn"
+check-cfg = ['cfg(target_os, values("trezoa"))']
+
+[package.metadata.trezoa]
+program-id = "ProgM6JCCvbYkfKqJYHePx4xxSUSqJp7rh8Lyv7nk7S"
+program-dependencies = []
+account-dependencies = []
+
+[lib]
+name = "tpl_program_metadata"
+# TODO: split into program and interface crates
+crate-type = ["cdylib", "lib"]
+
+[dependencies]
+pinocchio = "0.8"
+pinocchio-pubkey = "0.2"
+pinocchio-system = "0.2"
+trezoa-security-txt = "1.1.1"
+
+[dev-dependencies]
+mollusk-svm = { version = "0.4" }
+trezoa-account = "2.2.1"
+trezoa-instruction = "2.2.1"
+trezoa-program-error = "2.2.1"
+trezoa-pubkey = "2.2.1"
+trezoa-rent = "2.2.1"
+trezoa-sdk-ids = "2.2.1"
+
+[features]
+logging = []
